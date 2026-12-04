@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharcha – personal expense tracker</title>
+<meta name="description" content="Track income and expenses by month, see where your money goes, export to CSV. No sign-up, data stays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Kharcha</h1>
+    <div class="bal"><span id="balance">₹0</span><small>Balance for this view</small></div>
+  </header>
+  <section class="sum">
+    <div>Income <b id="inc">₹0</b></div>
+    <div>Spent <b id="exp">₹0</b></div>
+    <label>Month <input type="month" id="month"></label>
+    <label>Show <select id="show"><option value="all">All</option><option value="expense">Expenses</option><option value="income">Income</option></select></label>
+    <button id="csv" type="button">Export CSV</button>
+  </section>
+  <div class="cols">
+    <div class="side">
+      <form id="f">
+        <h2>New entry</h2>
+        <label>Type <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        <label>Amount (₹) <input id="amt" type="number" min="1" step="1" required></label>
+        <label>Category <select id="cat"></select></label>
+        <label>Date <input id="date" type="date" required></label>
+        <label>Note <input id="note" maxlength="60" placeholder="e.g. Chai with friends"></label>
+        <button>Add entry</button>
+      </form>
+      <aside>
+        <h2>Where it went</h2>
+        <svg id="donut" viewBox="0 0 36 36" role="img" aria-label="Spending by category"></svg>
+        <ul id="legend"></ul>
+      </aside>
+    </div>
+    <section class="ledger" aria-label="Entries"><ul id="list"></ul></section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
